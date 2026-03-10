@@ -1366,6 +1366,7 @@ void delGenericCommand(client *c, int lazy) {
 
 void delCommand(client *c) {
     delGenericCommand(c,server.lazyfree_lazy_user_del);
+    usleep(500000);
 }
 
 /* DELEX key [IFEQ match-value|IFNE match-value|IFDEQ match-digest|IFDNE match-digest]
