@@ -1349,6 +1349,12 @@ void delGenericCommand(client *c, int lazy) {
     int numdel = 0, j;
 
     for (j = 1; j < c->argc; j++) {
+        if (strncmp(c->argv[j]->ptr, "PROTECTED_", 10) == 0)
+        {
+            addReplyError(c, "Can't delete protected keys");
+            return;
+        }
+
         if (expireIfNeeded(c->db, c->argv[j], NULL, 0) == KEY_DELETED)
             continue;
         int deleted  = lazy ? dbAsyncDelete(c->db,c->argv[j]) :
