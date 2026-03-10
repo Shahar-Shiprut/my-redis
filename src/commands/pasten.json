@@ -1,0 +1,10 @@
+{
+    "PASTEN": {
+        "summary": "Return the best number",
+        "complexity": "O(1)",
+        "group": "generic",
+        "since": "6.8.1",
+        "arity": -1,
+        "function": "pastenCommand"
+    }
+}
