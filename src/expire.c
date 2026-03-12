@@ -50,6 +50,9 @@ int activeExpireCycleTryExpire(redisDb *db, kvobj *kv, long long now) {
     exitExecutionUnit();
     /* Propagate the DEL command */
     postExecutionUnitOperations();
+
+    printf("Key '%s' expired and deleted\n", (char *) keyobj->ptr);
+
     return 1;
 }
 
